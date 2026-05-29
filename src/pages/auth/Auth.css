@@ -1,0 +1,357 @@
+* {
+  box-sizing: border-box;
+}
+
+.auth-premium-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(rgba(15, 23, 42, 0.68), rgba(15, 23, 42, 0.68)),
+    radial-gradient(circle at 18% 18%, rgba(92, 183, 27, 0.22), transparent 28%),
+    radial-gradient(circle at 85% 60%, rgba(42, 127, 191, 0.25), transparent 34%),
+    #0f172a;
+  font-family: "Poppins", sans-serif;
+}
+
+/* MAIN MODAL CARD */
+.auth-premium-card {
+  position: relative;
+  width: min(430px, 94vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 24px 30px 26px;
+  box-shadow: 0 35px 100px rgba(0, 0, 0, 0.36);
+}
+
+/* SIGNUP ONLY */
+.signup-card {
+  width: min(500px, 94vw);
+}
+
+/* LOGIN ONLY */
+.login-card {
+  width: min(420px, 94vw);
+  overflow: visible;
+}
+
+.auth-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #111827;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  line-height: 1;
+  text-decoration: none;
+  z-index: 5;
+}
+
+.auth-premium-logo {
+  display: block;
+  height: 56px;
+  width: auto;
+  object-fit: contain;
+  margin: 0 auto 10px;
+}
+
+.auth-premium-card h1 {
+  margin: 0;
+  text-align: center;
+  color: #111629;
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 950;
+}
+
+.auth-subtitle {
+  margin: 7px 0 18px;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* ROLE CARDS */
+.role-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.role-card {
+  min-height: 92px;
+  border-radius: 16px;
+  border: 2px solid #e2e8f0;
+  background: #ffffff;
+  cursor: pointer;
+  transition: 0.25s ease;
+  font-family: inherit;
+}
+
+.role-card span {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 5px;
+}
+
+.role-card b {
+  color: #111629;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.role-card small {
+  color: #64748b;
+  font-size: 10.5px;
+  margin-left: 4px;
+}
+
+.role-card.active {
+  border-color: #5cb71b;
+  background: linear-gradient(135deg, #f0fdf4, #ecfeff);
+  box-shadow: 0 14px 35px rgba(92, 183, 27, 0.18);
+}
+
+/* FORM */
+.premium-form {
+  display: grid;
+  gap: 10px;
+}
+
+.premium-input {
+  height: 48px;
+  border-radius: 15px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  transition: 0.25s ease;
+}
+
+.premium-input:focus-within {
+  border-color: #5cb71b;
+  box-shadow: 0 0 0 4px rgba(92, 183, 27, 0.12);
+}
+
+.premium-input span {
+  font-size: 16px;
+  width: 22px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.premium-input input,
+.premium-input select {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #111629;
+  -webkit-text-fill-color: #111629;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.premium-input input::placeholder {
+  color: #64748b;
+  -webkit-text-fill-color: #64748b;
+}
+
+.premium-label {
+  color: #111629;
+  font-size: 12px;
+  font-weight: 900;
+  margin-top: 2px;
+}
+
+.field-hint {
+  color: #64748b;
+  font-size: 10.5px;
+  line-height: 1.45;
+  margin: -4px 0 2px;
+}
+
+/* DOCUMENT BOX */
+.docs-box {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 14px;
+  margin: 4px 0;
+}
+
+.docs-box h3 {
+  margin: 0 0 4px;
+  color: #111629;
+  font-size: 15px;
+}
+
+.docs-box p {
+  margin: 0 0 10px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.file-input {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 9px;
+  color: #111629;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.file-input input {
+  width: 100%;
+  padding: 7px;
+  border-radius: 12px;
+  border: 1.5px dashed #cbd5e1;
+  background: #ffffff;
+  font-size: 11px;
+}
+
+.terms-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #334155;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.premium-submit {
+  min-height: 50px;
+  border: none;
+  border-radius: 15px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #5cb71b, #2a7fbf);
+  font-size: 15.5px;
+  font-weight: 950;
+  cursor: pointer;
+  box-shadow: 0 18px 42px rgba(92, 183, 27, 0.28);
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 16px 0 12px;
+}
+
+.auth-divider span {
+  flex: 1;
+  height: 1px;
+  background: #e5e7eb;
+}
+
+.auth-divider p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.auth-switch {
+  margin: 0;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.auth-switch a {
+  color: #5cb71b;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+/* LOGIN EXTRA */
+.login-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 2px 0 6px;
+}
+
+.login-row label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.login-row a {
+  color: #2a7fbf;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.demo-login-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.demo-login-grid a {
+  text-align: center;
+  padding: 9px;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: #111629;
+  font-size: 11.5px;
+  font-weight: 900;
+  text-decoration: none;
+  border: 1px solid #e5e7eb;
+  transition: 0.25s ease;
+}
+
+.demo-login-grid a:hover {
+  background: linear-gradient(135deg, #5cb71b, #2a7fbf);
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+
+/* OLD AUTH CLASSES SAFETY RESET */
+.auth-page,
+.auth-card,
+.auth-visual {
+  all: unset;
+}
+
+/* MOBILE */
+@media (max-width: 560px) {
+  .auth-premium-page {
+    padding: 14px;
+  }
+
+  .auth-premium-card,
+  .signup-card,
+  .login-card {
+    width: 96vw;
+    padding: 22px 18px;
+  }
+
+  .role-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-login-grid {
+    grid-template-columns: 1fr;
+  }
+}
