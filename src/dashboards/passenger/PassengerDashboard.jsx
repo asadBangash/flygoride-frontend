@@ -1,59 +1,133 @@
 import PassengerLayout from "../../layouts/PassengerLayout";
-import StatCard from "../../components/ui/StatCard";
-import DashboardCard from "../../components/ui/DashboardCard";
 import "./PassengerDashboard.css";
+
+const rideOptions = [
+  { name: "Mini", price: "Rs 200", icon: "🚗" },
+  { name: "Sedan", price: "Rs 350", icon: "🚕", active: true },
+  { name: "SUV", price: "Rs 550", icon: "🚙" },
+  { name: "Luxury", price: "Rs 850", icon: "✨" },
+];
+
+const trips = [
+  ["Home → Airport", "May 14, 10:30 AM", "Rs 1,250", "Completed"],
+  ["Mall → Home", "May 13, 06:20 PM", "Rs 420", "Completed"],
+  ["Office → Downtown", "May 12, 09:10 PM", "Rs 650", "Completed"],
+];
 
 export default function PassengerDashboard() {
   return (
     <PassengerLayout>
       <div className="passenger-page">
-        <div className="passenger-hero">
+        <section className="passenger-hero">
           <div>
+            <span>Passenger Dashboard</span>
             <h1>Where do you want to go?</h1>
-            <p>Book rides faster with a clean step-by-step experience.</p>
+            <p>Book a ride, track your driver, manage payments, and view recent trips.</p>
           </div>
+
           <button className="book-btn">Book New Ride</button>
-        </div>
+        </section>
 
-        <div className="stats-grid">
-          <StatCard title="Total Trips" value="28" note="All time" />
-          <StatCard title="Saved Places" value="5" note="Home, Work" />
-          <StatCard title="Wallet Balance" value="Rs 1,250" note="Available" />
-          <StatCard title="Active Ride" value="1" note="Tracking live" />
-        </div>
+        <section className="passenger-grid-main">
+          <div className="map-panel">
+            <div className="map-search-card">
+              <h3>Where to?</h3>
 
-        <div className="passenger-grid">
-          <DashboardCard title="Book Ride Flow">
-            <div className="booking-steps">
-              <span className="active">1. Pickup</span>
-              <span>2. Destination</span>
-              <span>3. Vehicle</span>
-              <span>4. Fare</span>
-              <span>5. Confirm</span>
+              <div className="location-input">
+                <span>🔍</span>
+                <input placeholder="Enter destination" />
+              </div>
+
+              <div className="place-row">
+                <span>🏠</span>
+                <div>
+                  <b>Home</b>
+                  <p>123 Main St, Peshawar</p>
+                </div>
+              </div>
+
+              <div className="place-row">
+                <span>🏢</span>
+                <div>
+                  <b>Work</b>
+                  <p>University Road, Peshawar</p>
+                </div>
+              </div>
+
+              <div className="place-row">
+                <span>✈️</span>
+                <div>
+                  <b>Airport</b>
+                  <p>Bacha Khan Airport</p>
+                </div>
+              </div>
+
+              <button className="add-fav-btn">＋ Add Favorite</button>
             </div>
-          </DashboardCard>
 
-          <DashboardCard title="Live Ride Status">
-            <p><strong>Driver:</strong> Usman Khan</p>
-            <p><strong>Vehicle:</strong> Toyota Corolla</p>
-            <p><strong>ETA:</strong> 6 minutes</p>
-            <button className="track-btn">Track Ride</button>
-          </DashboardCard>
-
-          <DashboardCard title="Recent Trips">
-            <p>Hayatabad → Saddar — Rs 320</p>
-            <p>University Road → Mall Road — Rs 410</p>
-            <p>Home → Office — Rs 260</p>
-          </DashboardCard>
-
-          <DashboardCard title="Support">
-            <div className="quick-actions">
-              <button>Contact Driver</button>
-              <button>Report Issue</button>
-              <button>Emergency Help</button>
+            <div className="map-visual">
+              <div className="map-pin start">●</div>
+              <div className="map-pin end">●</div>
+              <div className="map-route"></div>
             </div>
-          </DashboardCard>
-        </div>
+          </div>
+
+          <div className="booking-panel">
+            <h3>Book a Ride Now</h3>
+
+            <div className="ride-options">
+              {rideOptions.map((item) => (
+                <button className={item.active ? "ride-card active" : "ride-card"} key={item.name}>
+                  <span>{item.icon}</span>
+                  <b>{item.name}</b>
+                  <p>{item.price}</p>
+                </button>
+              ))}
+            </div>
+
+            <div className="payment-row">
+              <select>
+                <option>Cash</option>
+                <option>Wallet</option>
+                <option>Card</option>
+              </select>
+              <input value="•••• 4242" readOnly />
+            </div>
+
+            <button className="confirm-ride-btn">Confirm Ride</button>
+          </div>
+
+          <div className="recent-panel">
+            <div className="panel-heading">
+              <h3>Recent Rides</h3>
+              <button>View All</button>
+            </div>
+
+            {trips.map(([route, date, price, status]) => (
+              <div className="trip-row" key={route}>
+                <div>
+                  <b>{route}</b>
+                  <p>{date}</p>
+                </div>
+                <strong>{price}</strong>
+                <span>{status}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="wallet-panel">
+            <div>
+              <h3>Wallet Balance</h3>
+              <h2>Rs 3,560</h2>
+            </div>
+            <button>Add Money</button>
+
+            <div className="wallet-history">
+              <p><span>✅ Ride Payment</span><b>-Rs 420</b></p>
+              <p><span>✅ Add Money</span><b>+Rs 1,000</b></p>
+            </div>
+          </div>
+        </section>
       </div>
     </PassengerLayout>
   );
